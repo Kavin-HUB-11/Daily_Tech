@@ -1,0 +1,58 @@
+name: Tech Radar
+
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: tech-radar
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  cycle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: backend
+    env:
+      TECH_RADAR_DATABASE_URL: sqlite:///./data/tech_radar.db
+      TECH_RADAR_TIMEZONE: Asia/Kolkata
+      TECH_RADAR_BRIEFING_HOUR: "7"
+      TECH_RADAR_BRIEFING_MINUTE: "0"
+      TECH_RADAR_USER_AGENT: "TechRadar/0.1 (personal news aggregator; contact: set-your-email@example.com)"
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: backend/requirements.txt
+
+      - run: pip install -r requirements.txt
+
+      - uses: actions/cache@v4
+        with:
+          path: backend/data
+          key: tech-radar-db-${{ github.run_id }}
+          restore-keys: |
+            tech-radar-db-
+
+      - name: Migrate and run one cycle
+        run: |
+          mkdir -p data
+          alembic upgrade head
+          python -m app.cli cycle
+
+      - uses: actions/cache/save@v4
+        if: always()
+        with:
+          path: backend/data
+          key: tech-radar-db-${{ github.run_id }}
