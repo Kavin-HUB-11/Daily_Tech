@@ -1,8 +1,0 @@
-.env
-*.env.local
-backend/data/
-backend/*.db
-backend/validation_report/
-backend/.venv/
-__pycache__/
-.pytest_cache/
