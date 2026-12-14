@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>Google News</title>
+    <item>
+      <title>Anthropic releases Claude agent SDK for developers - The Economic Times</title>
+      <link>https://news.google.com/rss/articles/CBMiaHR0cHM6Ly9lY29ub21pY3RpbWVzLmluZGlhdGltZXMuY29tL3RlY2gvYWkvYW50aHJvcGljLXJlbGVhc2VzLWNsYXVkZS1hZ2VudC1zZGsvYXJ0aWNsZXNob3cvMS5jbXOYAQA</link>
+      <pubDate>Sat, 05 Dec 2026 06:00:00 +0000</pubDate>
+      <description>Anthropic releases Claude agent SDK for developers. The SDK packages the agent loop, tool calling and file editing used internally.</description>
+      <source url="https://economictimes.indiatimes.com">The Economic Times</source>
+    </item>
+    <item>
+      <title>Anthropic releases Claude Agent SDK for developers worldwide - Mint</title>
+      <link>https://news.google.com/rss/articles/CBMiaHR0cHM6Ly93d3cubGl2ZW1pbnQuY29tL3RlY2hub2xvZ3kvYW50aHJvcGljLWNsYXVkZS1hZ2VudC1zZGs_dXRtX3NvdXJjZT1nb29nbGWYAQA</link>
+      <pubDate>Sat, 05 Dec 2026 07:10:00 +0000</pubDate>
+      <description>The company said the Claude Agent SDK is available to developers in India and abroad from today.</description>
+      <source url="https://www.livemint.com">Mint</source>
+    </item>
+    <item>
+      <title>Anthropic releases Claude Agent SDK for developers - Analytics India Magazine</title>
+      <link>https://news.google.com/rss/articles/CBMiaHR0cHM6Ly9hbmFseXRpY3NpbmRpYW1hZy5jb20vYWktbmV3cy9hbnRocm9waWMtY2xhdWRlLWFnZW50LXNkay-YAQA</link>
+      <pubDate>Sat, 05 Dec 2026 07:45:00 +0000</pubDate>
+      <description></description>
+    </item>
+    <item>
+      <title>Anthropic releases Claude agent SDK for developers - The Economic Times</title>
+      <link>https://news.google.com/rss/articles/CBMiaHR0cHM6Ly9lY29ub21pY3RpbWVzLmluZGlhdGltZXMuY29tL3RlY2gvYWkvYW50aHJvcGljLXJlbGVhc2VzLWNsYXVkZS1hZ2VudC1zZGsvYXJ0aWNsZXNob3cvMS5jbXM_ZnJvbT1tZHKYAQA</link>
+      <pubDate>Sat, 05 Dec 2026 07:00:00 +0000</pubDate>
+      <description></description>
+      <source url="https://economictimes.indiatimes.com">The Economic Times</source>
+    </item>
+    <item>
+      <title>Anthropic hires former Google executive as CFO - Reuters</title>
+      <link>https://news.google.com/rss/articles/CBMiaHR0cHM6Ly93d3cucmV1dGVycy5jb20vYnVzaW5lc3MvYW50aHJvcGljLWhpcmVzLWNmby0yMDI2LTEyLTA1L5gBAA</link>
+      <pubDate>Sat, 05 Dec 2026 09:00:00 +0000</pubDate>
+      <description>Anthropic named a new chief financial officer.</description>
+      <source url="https://www.reuters.com">Reuters</source>
+    </item>
+    <item>
+      <title>NVIDIA unveils new Blackwell GPU for data centers - Tom's Hardware</title>
+      <link>https://news.google.com/rss/articles/CBMiaHR0cHM6Ly93d3cudG9tc2hhcmR3YXJlLmNvbS9wYy1jb21wb25lbnRzL2dwdXMvbnZpZGlhLWJsYWNrd2VsbC1kYXRhLWNlbnRlcpgBAA</link>
+      <pubDate>Sat, 05 Dec 2026 08:00:00 +0000</pubDate>
+      <description></description>
+      <source url="https://www.tomshardware.com">Tom's Hardware</source>
+    </item>
+    <item>
+      <title>AMD unveils new MI400 GPU for data centers - Tom's Hardware</title>
+      <link>https://news.google.com/rss/articles/CBMiaHR0cHM6Ly93d3cudG9tc2hhcmR3YXJlLmNvbS9wYy1jb21wb25lbnRzL2dwdXMvYW1kLW1pNDAwLWRhdGEtY2VudGVymAEA</link>
+      <pubDate>Sat, 05 Dec 2026 08:30:00 +0000</pubDate>
+      <description></description>
+      <source url="https://www.tomshardware.com">Tom's Hardware</source>
+    </item>
+  </channel>
+</rss>

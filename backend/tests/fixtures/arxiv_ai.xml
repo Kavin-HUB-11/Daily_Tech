@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:arxiv="http://arxiv.org/schemas/atom">
+  <title>ArXiv Query</title>
+  <entry>
+    <id>http://arxiv.org/abs/2612.01234v1</id>
+    <updated>2026-12-05T18:00:00Z</updated>
+    <published>2026-12-05T17:10:00Z</published>
+    <title>Tool-Using Agents Under
+      Distribution Shift</title>
+    <summary>  We study how tool-using language agents degrade when deployment
+      tasks differ from training tasks.  </summary>
+    <link href="http://arxiv.org/abs/2612.01234v1" rel="alternate" type="text/html"/>
+    <link title="pdf" href="http://arxiv.org/pdf/2612.01234v1" rel="related" type="application/pdf"/>
+  </entry>
+</feed>
