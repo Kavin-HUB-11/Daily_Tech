@@ -29,8 +29,10 @@ class TelegramSender:
                     f"{API_BASE}/bot{self._token}/sendMessage",
                     json={"chat_id": self.chat_id, "text": chunk, "disable_web_page_preview": True},
                 )
-            except httpx.HTTPError as exc:
-                raise DeliveryError(f"Telegram unreachable: {type(exc).__name__}") from exc
+            except (httpx.HTTPError, httpx.InvalidURL, ValueError) as exc:
+                # httpx.InvalidURL (a malformed token) is not a ValueError, so it is listed explicitly.
+                # Report it cleanly, without echoing the token, instead of crashing the whole cycle.
+                raise DeliveryError(f"Telegram request failed: {type(exc).__name__}") from exc
             if response.status_code != 200 or not response.json().get("ok"):
                 description = response.json().get("description", "") if response.headers.get(
                     "content-type", "").startswith("application/json") else ""
@@ -38,7 +40,10 @@ class TelegramSender:
 
     def get_me(self) -> str:
         """Used by the setup check. Returns the bot username."""
-        response = self._client.get(f"{API_BASE}/bot{self._token}/getMe")
+        try:
+            response = self._client.get(f"{API_BASE}/bot{self._token}/getMe")
+        except (httpx.HTTPError, httpx.InvalidURL, ValueError) as exc:
+            raise DeliveryError(f"Telegram request failed: {type(exc).__name__}") from exc
         data = response.json()
         if response.status_code != 200 or not data.get("ok"):
             raise DeliveryError(f"Bot token rejected: HTTP {response.status_code}")
