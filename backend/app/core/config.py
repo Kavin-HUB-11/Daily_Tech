@@ -5,6 +5,13 @@ import os
 from dataclasses import dataclass
 
 
+def _clean(value: str | None) -> str | None:
+    """Secrets pasted into GitHub or .env often carry a trailing newline or spaces.
+    Strip them so they never end up inside a URL."""
+    cleaned = (value or "").strip()
+    return cleaned or None
+
+
 def _env_int(name: str, default: int) -> int:
     raw = os.getenv(name)
     return int(raw) if raw not in (None, "") else default
@@ -47,8 +54,8 @@ class Settings:
             collection_interval_minutes=_env_int("TECH_RADAR_COLLECTION_INTERVAL", 30),
             timezone=os.getenv("TECH_RADAR_TIMEZONE", "Asia/Kolkata"),
             page_min_interval_seconds=_env_float("TECH_RADAR_PAGE_MIN_INTERVAL", 1.0),
-            telegram_bot_token=os.getenv("TELEGRAM_BOT_TOKEN") or None,
-            telegram_chat_id=os.getenv("TELEGRAM_CHAT_ID") or None,
+            telegram_bot_token=_clean(os.getenv("TELEGRAM_BOT_TOKEN")),
+            telegram_chat_id=_clean(os.getenv("TELEGRAM_CHAT_ID")),
             briefing_hour=_env_int("TECH_RADAR_BRIEFING_HOUR", 7),
             briefing_minute=_env_int("TECH_RADAR_BRIEFING_MINUTE", 0),
             retention_article_days=_env_int("TECH_RADAR_RETENTION_ARTICLE_DAYS", 60),
